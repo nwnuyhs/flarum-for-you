@@ -9,12 +9,12 @@ function isDefault(): boolean {
   return !!app.forum.attribute('forYouDefault');
 }
 
-app.initializers.add('dalao-for-you', () => {
+app.initializers.add('nwnuyhs-for-you', () => {
   // 推荐 in the sort options (not while searching: results stay by relevance)
   extend(DiscussionListState.prototype, 'sortMap', function (this: DiscussionListState, map: Record<string, any>) {
     if (this.params.q) return;
 
-    const option = { sort: SORT, label: app.translator.trans('dalao-for-you.forum.sort') };
+    const option = { sort: SORT, label: app.translator.trans('nwnuyhs-for-you.forum.sort') };
 
     if (!isDefault()) {
       map[SORT] = option;

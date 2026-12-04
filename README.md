@@ -31,7 +31,7 @@ Optional data it uses when present: flarum/likes, fof/bookmarks, ianm/follow-use
 ## Install
 
 ```sh
-composer require dalao/flarum-for-you
+composer require nwnuyhs/flarum-for-you
 php flarum migrate
 php flarum cache:clear
 ```

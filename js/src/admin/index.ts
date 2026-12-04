@@ -1,10 +1,10 @@
 import app from 'flarum/admin/app';
 
-app.initializers.add('dalao-for-you', () => {
-  app.registry.for('dalao-for-you').registerSetting({
-    setting: 'dalao-for-you.default',
+app.initializers.add('nwnuyhs-for-you', () => {
+  app.registry.for('nwnuyhs-for-you').registerSetting({
+    setting: 'nwnuyhs-for-you.default',
     type: 'boolean',
-    label: app.translator.trans('dalao-for-you.admin.settings.default_label'),
-    help: app.translator.trans('dalao-for-you.admin.settings.default_help'),
+    label: app.translator.trans('nwnuyhs-for-you.admin.settings.default_label'),
+    help: app.translator.trans('nwnuyhs-for-you.admin.settings.default_help'),
   });
 });

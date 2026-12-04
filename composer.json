@@ -1,5 +1,5 @@
 {
-    "name": "dalao/flarum-for-you",
+    "name": "nwnuyhs/flarum-for-you",
     "description": "A \"For you\" list for Flarum 2, after X's open-source recommendation algorithm: ranked by replies, likes, bookmarks, views and the author replying, freshness, followed members and tags, the reader's own tag history and what they have already read or been shown. Each refresh brings a new set.",
     "keywords": ["flarum", "recommendation", "for you", "feed", "ranking"],
     "type": "flarum-extension",
@@ -22,7 +22,7 @@
     },
     "autoload": {
         "psr-4": {
-            "Dalao\\ForYou\\": "src/"
+            "Nwnuyhs\\ForYou\\": "src/"
         }
     },
     "extra": {

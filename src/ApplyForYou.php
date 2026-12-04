@@ -1,13 +1,13 @@
 <?php
 
 /*
- * This file is part of dalao/flarum-for-you.
+ * This file is part of nwnuyhs/flarum-for-you.
  *
  * For detailed copyright and license information, please view the
  * LICENSE file that was distributed with this source code.
  */
 
-namespace Dalao\ForYou;
+namespace Nwnuyhs\ForYou;
 
 use Flarum\Api\Context;
 use Flarum\Search\Database\DatabaseSearchState;
@@ -81,7 +81,7 @@ class ApplyForYou
         $candidates->offset = null;
 
         $offset = max(0, $criteria->offset);
-        $key = 'dalao-for-you.batch.'.sha1($viewer.'|'.$candidates->toSql().'|'.serialize($candidates->getBindings()));
+        $key = 'nwnuyhs-for-you.batch.'.sha1($viewer.'|'.$candidates->toSql().'|'.serialize($candidates->getBindings()));
         $kept = $offset > 0 ? $this->cache->get($key) : null;
 
         if (is_array($kept)) {

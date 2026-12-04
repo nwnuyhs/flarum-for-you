@@ -1,13 +1,13 @@
 <?php
 
 /*
- * This file is part of dalao/flarum-for-you.
+ * This file is part of nwnuyhs/flarum-for-you.
  *
  * For detailed copyright and license information, please view the
  * LICENSE file that was distributed with this source code.
  */
 
-namespace Dalao\ForYou;
+namespace Nwnuyhs\ForYou;
 
 use Flarum\Api\Context;
 use Flarum\Api\Endpoint;
@@ -35,6 +35,6 @@ return [
 
     // 推荐 first, and the list a visitor sees first
     (new Extend\Settings())
-        ->default('dalao-for-you.default', true)
-        ->serializeToForum('forYouDefault', 'dalao-for-you.default', 'boolval'),
+        ->default('nwnuyhs-for-you.default', true)
+        ->serializeToForum('forYouDefault', 'nwnuyhs-for-you.default', 'boolval'),
 ];

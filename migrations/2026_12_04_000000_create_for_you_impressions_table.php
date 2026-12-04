@@ -1,7 +1,7 @@
 <?php
 
 /*
- * This file is part of dalao/flarum-for-you.
+ * This file is part of nwnuyhs/flarum-for-you.
  *
  * For detailed copyright and license information, please view the
  * LICENSE file that was distributed with this source code.
