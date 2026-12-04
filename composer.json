@@ -4,6 +4,11 @@
     "keywords": ["flarum", "recommendation", "for you", "feed", "ranking"],
     "type": "flarum-extension",
     "license": "MIT",
+    "homepage": "https://github.com/nwnuyhs/flarum-for-you",
+    "support": {
+        "issues": "https://github.com/nwnuyhs/flarum-for-you/issues",
+        "source": "https://github.com/nwnuyhs/flarum-for-you"
+    },
     "authors": [
         {
             "name": "X Theme",
