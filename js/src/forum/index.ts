@@ -9,10 +9,21 @@ function isDefault(): boolean {
   return !!app.forum.attribute('forYouDefault');
 }
 
+/**
+ * The home page or a tag page: the lists 推荐 is for. Not a search, and not a
+ * list of a particular kind (bookmarks, history, a member's discussions …),
+ * which keeps the order it was made with.
+ */
+function isFeed(state: DiscussionListState): boolean {
+  if (state.params.q) return false;
+
+  return Object.keys(state.params.filter || {}).every((key) => key === 'tag');
+}
+
 app.initializers.add('nwnuyhs-for-you', () => {
-  // 推荐 in the sort options (not while searching: results stay by relevance)
+  // 推荐 in the sort options of the home and tag pages (searches stay by relevance)
   extend(DiscussionListState.prototype, 'sortMap', function (this: DiscussionListState, map: Record<string, any>) {
-    if (this.params.q) return;
+    if (!isFeed(this)) return;
 
     const option = { sort: SORT, label: app.translator.trans('nwnuyhs-for-you.forum.sort') };
 
@@ -31,7 +42,7 @@ app.initializers.add('nwnuyhs-for-you', () => {
   // no sort in the URL: ask for 推荐 rather than the API's default (latest)
   override(DiscussionListState.prototype, 'getSort', function (this: DiscussionListState, original: () => string) {
     const sort = original();
-    return sort || (isDefault() && !this.params.q ? SORT : sort);
+    return sort || (isDefault() && isFeed(this) ? SORT : sort);
   });
 
   // The page comes with the latest discussions already in it (the server's
