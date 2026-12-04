@@ -32,7 +32,10 @@ use Illuminate\Database\Query\Builder;
  *     history, less for what they already read or were already shown;
  *  5. a little randomness, so each refresh brings a different set;
  *  6. author diversity: an author's second, third … discussion in the list
- *     counts less (x-algorithm's diversity multiplier, decay 0.5, floor 0.25).
+ *     counts less (x-algorithm's diversity multiplier, decay 0.5, floor 0.25);
+ *  7. the reader's own discussion from the last hour goes first, newest
+ *     first, as X puts the post you just sent at the top of your timeline.
+ *     Older ones of their own stay out of their list.
  */
 class Ranker
 {
@@ -81,6 +84,9 @@ class Ranker
     private const DIVERSITY_DECAY = 0.5;
     private const DIVERSITY_FLOOR = 0.25;
 
+    /** the reader's own new discussions go first for this long */
+    private const OWN_NEW_MINUTES = 60;
+
     private static array $columns = [];
 
     public function __construct(private readonly ConnectionInterface $db, private readonly Impressions $impressions)
@@ -111,12 +117,19 @@ class Ranker
 
         $now = Carbon::now();
         $scores = [];
+        $ownNew = [];
 
         foreach ($candidates as $id => $d) {
             $discussionTags = $tags[$id] ?? [];
 
             if ($reader) {
-                if ((int) $d->user_id === $me) continue;
+                if ((int) $d->user_id === $me) {
+                    $created = Carbon::parse($d->created_at, 'UTC');
+                    if ($created->diffInMinutes($now, true) < self::OWN_NEW_MINUTES) {
+                        $ownNew[$id] = $created->getTimestamp();
+                    }
+                    continue;
+                }
                 if (($reader['state'][$id]->subscription ?? null) === 'ignore') continue;
                 if (array_intersect($discussionTags, $reader['hiddenTags'])) continue;
             }
@@ -194,7 +207,10 @@ class Ranker
 
         arsort($scores);
 
-        return array_slice(array_keys($scores), 0, self::LIST_SIZE);
+        // what the reader just posted: on top, newest first
+        arsort($ownNew);
+
+        return array_slice(array_merge(array_keys($ownNew), array_keys($scores)), 0, self::LIST_SIZE);
     }
 
     /** @return array<int, object> by id */

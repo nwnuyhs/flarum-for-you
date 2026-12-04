@@ -16,7 +16,7 @@ Made by [X Theme](https://x.it6.cc), an X-style theme for Flarum. It also works 
 ## How discussions are ranked
 
 1. **Candidates**: the list can draw from the 600 most recently active discussions the page allows (same tag, same visibility), plus the 100 discussions with the most replies.
-2. **Filters**: the list leaves out the reader's own discussions, discussions they ignore, and tags they hide or ignore.
+2. **Filters**: the list leaves out the reader's own discussions, discussions they ignore, and tags they hide or ignore. One exception, as on X: a discussion the reader started in the last hour goes to the top of their list, so they see it right after posting.
 3. **Value**: each discussion gets a weighted sum of how people engaged with it. The weights come from x-algorithm (`home-mixer/params/param.rs`):
 
    | Signal | Weight |
