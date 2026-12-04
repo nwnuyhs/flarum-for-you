@@ -1,0 +1,15 @@
+{
+  "private": true,
+  "name": "@dalao/flarum-for-you",
+  "version": "1.0.0",
+  "type": "module",
+  "scripts": {
+    "dev": "webpack --mode development --watch",
+    "build": "webpack --mode production"
+  },
+  "devDependencies": {
+    "flarum-webpack-config": "^3.0.0",
+    "webpack": "^5.104.1",
+    "webpack-cli": "^5.1.4"
+  }
+}

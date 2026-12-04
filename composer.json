@@ -1,0 +1,39 @@
+{
+    "name": "dalao/flarum-for-you",
+    "description": "A \"For you\" list for Flarum 2, after X's open-source recommendation algorithm: ranked by replies, likes, bookmarks, views and the author replying, freshness, followed members and tags, the reader's own tag history and what they have already read or been shown. Each refresh brings a new set.",
+    "keywords": ["flarum", "recommendation", "for you", "feed", "ranking"],
+    "type": "flarum-extension",
+    "license": "MIT",
+    "authors": [
+        {
+            "name": "X Theme",
+            "homepage": "https://x.it6.cc"
+        }
+    ],
+    "require": {
+        "php": "^8.2",
+        "flarum/core": "^2.0"
+    },
+    "suggest": {
+        "flarum/likes": "Likes count in the ranking",
+        "fof/bookmarks": "Bookmarks count in the ranking",
+        "ianm/follow-users": "Discussions by members the reader follows rank higher",
+        "fof/follow-tags": "Followed tags rank higher; hidden and ignored tags are left out"
+    },
+    "autoload": {
+        "psr-4": {
+            "Dalao\\ForYou\\": "src/"
+        }
+    },
+    "extra": {
+        "flarum-extension": {
+            "title": "For You",
+            "category": "feature",
+            "icon": {
+                "name": "fas fa-wand-magic-sparkles",
+                "color": "#ffffff",
+                "backgroundColor": "#1d9bf0"
+            }
+        }
+    }
+}

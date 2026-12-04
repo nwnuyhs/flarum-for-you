@@ -1,0 +1,7 @@
+dalao-for-you:
+  forum:
+    sort: 推荐
+  admin:
+    settings:
+      default_label: 默认打开「推荐」
+      default_help: 首页和版块页第一个标签是「推荐」，打开时先显示它；关闭后「推荐」排在其他排序后面，默认仍是「最新」。
