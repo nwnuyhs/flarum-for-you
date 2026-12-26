@@ -36,6 +36,8 @@ use Illuminate\Database\Query\Builder;
  *  7. the reader's own discussion from the last hour goes first, newest
  *     first, as X puts the post you just sent at the top of your timeline.
  *     Older ones of their own stay out of their list.
+ *
+ * Pinned discussions (Pins) go before all of it, in the order given.
  */
 class Ranker
 {
@@ -95,11 +97,12 @@ class Ranker
 
     /**
      * @param Builder $query the list query (visibility and filters applied) without order or paging
+     * @param int[] $pins pinned discussions, first in the list unless the reader ignores or hides them
      * @return int[] discussion ids, best first
      */
-    public function rank(Builder $query, User $actor, string $viewer): array
+    public function rank(Builder $query, User $actor, string $viewer, array $pins = []): array
     {
-        $candidates = $this->candidates($query);
+        $candidates = $this->candidates($query, $pins);
         if (! $candidates) {
             return [];
         }
@@ -118,9 +121,21 @@ class Ranker
         $now = Carbon::now();
         $scores = [];
         $ownNew = [];
+        $pinned = array_fill_keys($pins, false);
 
         foreach ($candidates as $id => $d) {
             $discussionTags = $tags[$id] ?? [];
+
+            $hidden = $reader && (
+                ($reader['state'][$id]->subscription ?? null) === 'ignore'
+                || array_intersect($discussionTags, $reader['hiddenTags'])
+            );
+
+            // also when it is the reader's own, or read
+            if (isset($pinned[$id])) {
+                $pinned[$id] = ! $hidden;
+                continue;
+            }
 
             if ($reader) {
                 if ((int) $d->user_id === $me) {
@@ -130,8 +145,7 @@ class Ranker
                     }
                     continue;
                 }
-                if (($reader['state'][$id]->subscription ?? null) === 'ignore') continue;
-                if (array_intersect($discussionTags, $reader['hiddenTags'])) continue;
+                if ($hidden) continue;
             }
 
             $comments = max(0, (int) $d->comment_count);
@@ -210,11 +224,11 @@ class Ranker
         // what the reader just posted: on top, newest first
         arsort($ownNew);
 
-        return array_slice(array_merge(array_keys($ownNew), array_keys($scores)), 0, self::LIST_SIZE);
+        return array_slice(array_merge(array_keys(array_filter($pinned)), array_keys($ownNew), array_keys($scores)), 0, self::LIST_SIZE);
     }
 
     /** @return array<int, object> by id */
-    private function candidates(Builder $query): array
+    private function candidates(Builder $query, array $pins): array
     {
         $columns = ['discussions.id', 'discussions.user_id', 'discussions.comment_count', 'discussions.created_at', 'discussions.last_posted_at', 'discussions.last_post_number', 'discussions.first_post_id'];
         if ($this->hasColumn('discussions', 'x_view_count')) {
@@ -225,7 +239,10 @@ class Ranker
         $evergreen = (clone $query)->select($columns)->orderByDesc('discussions.comment_count')->limit(self::EVERGREEN)->get();
 
         $all = [];
-        foreach ($recent->concat($evergreen) as $row) {
+        // a pinned discussion can be too old and quiet for either
+        $pinned = $pins ? (clone $query)->select($columns)->whereIn('discussions.id', $pins)->get() : [];
+
+        foreach ($recent->concat($evergreen)->concat($pinned) as $row) {
             $all[(int) $row->id] = $row;
         }
 

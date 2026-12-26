@@ -37,6 +37,7 @@ class ApplyForYou
     public function __construct(
         private readonly Ranker $ranker,
         private readonly Impressions $impressions,
+        private readonly Pins $pins,
         private readonly Cache $cache,
     ) {
     }
@@ -87,7 +88,7 @@ class ApplyForYou
         if (is_array($kept)) {
             $ranked = $kept;
         } else {
-            $ranked = $this->ranker->rank($candidates, $actor, $viewer);
+            $ranked = $this->ranker->rank($candidates, $actor, $viewer, $this->pins->of($candidates, $state, $actor));
             $this->cache->put($key, $ranked, self::BATCH_TTL);
         }
 
